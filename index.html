@@ -685,9 +685,9 @@
       const loading = state === 'loading';
       const playing = state === 'playing';
       const label = loading ? 'Loading music. Click to pause' : playing ? 'Pause music' : 'Play music';
-      musicLoadingIcon.hidden = !loading;
-      musicPlayIcon.hidden = loading || playing;
-      musicPauseIcon.hidden = !playing;
+      musicLoadingIcon.toggleAttribute('hidden', !loading);
+      musicPlayIcon.toggleAttribute('hidden', loading || playing);
+      musicPauseIcon.toggleAttribute('hidden', !playing);
       musicToggle.setAttribute('aria-busy', String(loading));
       musicToggle.setAttribute('aria-pressed', String(playing));
       musicToggle.setAttribute('aria-label', label);
