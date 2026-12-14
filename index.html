@@ -47,9 +47,8 @@
       --maroon-deep: #3B0C0E;
     }
 
-    /* Solid Pure Black Surrounding Space */
     html, body {
-      background-color: #000000;
+      background: #000000;
       color: var(--maroon-deep);
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
@@ -57,9 +56,10 @@
       padding: 0;
     }
 
-    /* Centered Poster-Ratio Website Column (Exact 0.73 Portrait Ratio) */
+    /* One continuous invitation, independent of viewport height. */
     .poster-column {
-      width: min(100vw, calc(100dvh * 0.73));
+      width: min(100%, 42rem);
+      container-type: inline-size;
       margin: 0 auto;
       background-color: var(--parchment-mid);
       background-image: radial-gradient(
@@ -84,10 +84,8 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.65'/%3E%3C/svg%3E");
     }
 
-    /* Exact 73:100 Vintage Poster Hero Frame with Container Query Scaling */
     .poster-surface {
       width: 100%;
-      aspect-ratio: 73 / 100;
       container-type: inline-size;
       background: radial-gradient(
         ellipse at 50% 45%,
@@ -132,31 +130,87 @@
 
     /* Ticket Stub Notched Card */
     .ticket-card {
+      --ticket-notch: 9px;
+      --ticket-border: 2px;
+      --ticket-fill: linear-gradient(180deg, #F6E5BE 0%, #EFCF8C 100%);
       position: relative;
-      background: linear-gradient(180deg, rgba(246, 229, 190, 0.85) 0%, rgba(239, 207, 140, 0.8) 100%);
-      border: 2px solid var(--maroon);
-      box-shadow: 0 10px 26px rgba(59, 12, 14, 0.12);
-    }
-    .ticket-card::before,
-    .ticket-card::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      background: #EBC882;
-      border: 2px solid var(--maroon);
-      border-radius: 9999px;
-      transform: translateY(-50%);
-      z-index: 2;
+      isolation: isolate;
+      background: var(--maroon);
+      -webkit-mask-image:
+        radial-gradient(circle at 0 50%, transparent calc(var(--ticket-notch) - 0.5px), #000 var(--ticket-notch)),
+        radial-gradient(circle at 100% 50%, transparent calc(var(--ticket-notch) - 0.5px), #000 var(--ticket-notch));
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(circle at 0 50%, transparent calc(var(--ticket-notch) - 0.5px), #000 var(--ticket-notch)),
+        radial-gradient(circle at 100% 50%, transparent calc(var(--ticket-notch) - 0.5px), #000 var(--ticket-notch));
+      mask-composite: intersect;
     }
     .ticket-card::before {
-      left: -11px;
-      clip-path: inset(0 0 0 50%);
+      content: '';
+      position: absolute;
+      inset: var(--ticket-border);
+      border-radius: inherit;
+      background: var(--ticket-fill);
+      z-index: -1;
+      -webkit-mask-image:
+        radial-gradient(circle at calc(0px - var(--ticket-border)) 50%, transparent calc(var(--ticket-notch) + var(--ticket-border) - 0.5px), #000 calc(var(--ticket-notch) + var(--ticket-border))),
+        radial-gradient(circle at calc(100% + var(--ticket-border)) 50%, transparent calc(var(--ticket-notch) + var(--ticket-border) - 0.5px), #000 calc(var(--ticket-notch) + var(--ticket-border)));
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(circle at calc(0px - var(--ticket-border)) 50%, transparent calc(var(--ticket-notch) + var(--ticket-border) - 0.5px), #000 calc(var(--ticket-notch) + var(--ticket-border))),
+        radial-gradient(circle at calc(100% + var(--ticket-border)) 50%, transparent calc(var(--ticket-notch) + var(--ticket-border) - 0.5px), #000 calc(var(--ticket-notch) + var(--ticket-border)));
+      mask-composite: intersect;
     }
-    .ticket-card::after {
-      right: -11px;
-      clip-path: inset(0 50% 0 0);
+
+    .hero-tickets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2cqw;
+      width: 100%;
+      margin-top: 1.5cqw;
+    }
+    .hero-ticket {
+      --ticket-notch: 1.3cqw;
+      --ticket-border: 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4cqw;
+      padding: 1.5cqw 2cqw;
+      border-radius: 0.8cqw;
+      color: var(--maroon-deep);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .hero-ticket-icon {
+      width: 5cqw;
+      height: 5cqw;
+      margin-bottom: 0.5cqw;
+    }
+    .hero-ticket-label {
+      font-size: 2cqw;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .hero-ticket-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5cqw;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+    }
+    .hero-ticket-note {
+      font-size: 2cqw;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    a.hero-ticket:hover {
+      --ticket-fill: var(--parchment-center);
+    }
+    .hero-ticket:focus-visible {
+      outline: 2px solid var(--maroon);
+      outline-offset: -4px;
     }
 
     /* Film Strip Sprocket Holes for Countdown */
@@ -180,27 +234,6 @@
     }
     .film-strip-bottom {
       background-position: 0 calc(100% - 6px);
-    }
-
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Celebration Pop for E-Ticket */
-    @keyframes ticketPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
-      70% { transform: scale(1.02) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .ticket-pop {
-      animation: ticketPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Custom Scrollbar */
@@ -233,13 +266,7 @@
       .no-print,
       .paper-grain,
       #countdown-section,
-      #details-section,
-      #rsvp-section,
-      #footer-section,
-      #customize-fab,
-      #customize-drawer,
-      #drawer-backdrop,
-      #toast-box {
+      #footer-section {
         display: none !important;
       }
       #hero-section {
@@ -257,20 +284,8 @@
 </head>
 <body class="antialiased selection:bg-maroon selection:text-parchmentLight">
 
-  <!-- Toast Notification Box (Replaces alert()) -->
-  <div
-    id="toast-box"
-    role="status"
-    aria-live="polite"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-[-10px]"
-  >
-    <div class="bg-maroonDeep text-parchmentLight px-5 py-3 rounded-lg shadow-xl border border-parchment/40 text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-2">
-      <span id="toast-message">Updated!</span>
-    </div>
-  </div>
-
   <!-- ========================================================= -->
-  <!-- CENTERED POSTER-RATIO WEBSITE COLUMN (FLANKED BY BLACK)   -->
+  <!-- CONTINUOUS INVITATION COLUMN                            -->
   <!-- ========================================================= -->
   <main id="poster-column" class="poster-column">
     <!-- Subtle Paper Grain Texture Overlay -->
@@ -281,9 +296,9 @@
     <!-- ========================================================= -->
     <section
       id="hero-section"
-      class="relative min-h-[100dvh] flex flex-col items-center justify-center bg-black"
+      class="relative"
     >
-      <!-- Exact 73:100 Framed Poster Card -->
+      <!-- Continuous framed invitation -->
       <article
         id="poster-frame"
         class="poster-surface relative flex flex-col p-[3.2cqw]"
@@ -345,7 +360,7 @@
           </div>
 
           <!-- ================= POSTER INNER CONTENT ================= -->
-          <div class="relative z-10 flex-1 flex flex-col items-center justify-between text-center pt-[8.5cqw] pb-[8.5cqw] px-[1.5cqw]">
+          <div class="relative z-10 flex flex-col items-center gap-[1.5cqw] text-center pt-[6cqw] pb-[3cqw] px-[1.5cqw]">
 
             <!-- Vintage Cinema Film Reel Emblem + Art Deco Tapered Lines -->
             <div class="film-reel-wrap flex items-center justify-center gap-[2.5cqw] w-[62%]">
@@ -395,21 +410,21 @@
             </div>
 
             <!-- 3. Credit Line -->
-            <div class="flex flex-wrap items-baseline justify-center gap-x-[1.5cqw] leading-none">
-              <span class="font-label text-[2.5cqw] font-semibold tracking-[0.14em] text-[#3E1310] uppercase">
-                FEATURING MEGA STAR
+            <div class="flex flex-col items-center gap-[0.8cqw] leading-none">
+              <span class="font-label text-[1.8cqw] font-semibold tracking-[0.2em] text-[#3E1310] uppercase">
+                STARRING
               </span>
-              <span class="font-poster text-[4.6cqw] tracking-[0.06em] text-[#3B0C0E] uppercase">
+              <span class="font-poster text-[3.4cqw] tracking-[0.08em] text-[#3B0C0E] uppercase">
                 DR. MARIA BENNY
               </span>
             </div>
 
             <!-- 4. Event Announcement -->
             <div class="flex flex-col items-center my-[0.8cqw]">
-              <p class="font-label text-[2.3cqw] font-semibold tracking-[0.18em] text-[#3E1310] uppercase">
+              <p class="font-label text-[1.8cqw] font-semibold tracking-[0.18em] text-[#3E1310] uppercase">
                 JOIN US FOR THE
               </p>
-              <h2 class="font-poster text-[8.6cqw] leading-[1.02] tracking-[0.05em] text-[#3B0C0E] uppercase my-[0.4cqw]">
+              <h2 class="font-poster text-[5.8cqw] leading-[1.1] tracking-[0.08em] text-[#3B0C0E] uppercase my-[0.8cqw]">
                 MADHURAMVEPPU
               </h2>
               <p class="font-label text-[2.15cqw] font-semibold tracking-[0.12em] text-[#3E1310] uppercase">
@@ -417,90 +432,56 @@
               </p>
             </div>
 
-            <!-- 5. Bottom 3-Column Info Strip -->
-            <div class="w-[88%] mt-[1cqw]">
-              <div class="grid grid-cols-3 items-start text-center">
-                <!-- Column 1: Date -->
-                <div class="flex flex-col items-center px-[1cqw]">
-                  <svg class="w-[6.2cqw] h-[6.2cqw] text-[#3B0C0E] mb-[1.2cqw]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="4" y="7" width="24" height="21" rx="2.5" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M4 13H28" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M10 4V9M22 4V9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                    <rect x="8.5" y="16.5" width="3" height="3" rx="0.5" fill="currentColor" />
-                    <rect x="14.5" y="16.5" width="3" height="3" rx="0.5" fill="currentColor" />
-                    <rect x="20.5" y="16.5" width="3" height="3" rx="0.5" fill="currentColor" />
-                    <rect x="8.5" y="21.5" width="3" height="3" rx="0.5" fill="currentColor" />
-                    <rect x="14.5" y="21.5" width="3" height="3" rx="0.5" fill="currentColor" />
-                  </svg>
-                  <span id="poster-date-line1" class="font-condensed font-bold text-[2.7cqw] tracking-wider text-[#3B0C0E] uppercase leading-tight">
-                    DATE TBA
-                  </span>
-                  <span id="poster-date-line2" class="font-label font-semibold text-[2.1cqw] tracking-wider text-[#3E1310] uppercase leading-tight mt-[0.4cqw]">
-                    COMING SOON
-                  </span>
-                </div>
+            <div class="hero-tickets" aria-label="Event details and directions">
+              <a class="ticket-card hero-ticket" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dr.%20Maria%20Benny%20%E2%80%94%20Madhuramveppu&amp;dates=20270109T140000Z%2F20270109T170000Z&amp;ctz=Asia%2FKolkata&amp;location=Ainiveettil%20House%2C%20Kerala&amp;details=Join%20us%20for%20Dr.%20Maria%20Benny%27s%20Madhuramveppu%20in%20your%20finest%20traditional%20Kerala%20attire%21%20Maps%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FwwD97snd8bRbxhK36%3Fg_st%3Dac" target="_blank" rel="noopener noreferrer" aria-label="Saturday, January 9, 2027. Add to Google Calendar">
+                <svg class="hero-ticket-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="4" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M7.5 3v4m9-4v4M3 10h18" />
+                  <rect x="7" y="13" width="4" height="4" rx="1.2" fill="currentColor" stroke="none" />
+                  <path d="M15 14h2m-2 3h2" />
+                </svg>
+                <span id="poster-date-line1" class="hero-ticket-title">JAN 9, 2027</span>
+                <span id="poster-date-line2" class="hero-ticket-note">Saturday</span>
+                <span class="hero-ticket-note underline">Add to Google Calendar</span>
+              </a>
 
-                <!-- Column 2: Time (with vertical maroon dividers) -->
-                <div class="flex flex-col items-center px-[1cqw] border-x-[2px] border-[#3B0C0E]/85">
-                  <svg class="w-[6.2cqw] h-[6.2cqw] text-[#3B0C0E] mb-[1.2cqw]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <circle cx="16" cy="17.5" r="9.5" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M16 12.5V17.5L19.5 19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M7.5 8.5L10.5 6.5M24.5 8.5L21.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                    <path d="M10 26L8 28.5M22 26L24 28.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                  </svg>
-                  <span id="poster-time-line1" class="font-condensed font-bold text-[2.7cqw] tracking-wider text-[#3B0C0E] uppercase leading-tight">
-                    6 PM
-                  </span>
-                  <span id="poster-time-line2" class="font-label font-semibold text-[2.1cqw] tracking-wider text-[#3E1310] uppercase leading-tight mt-[0.4cqw]">
-                    ONWARDS
-                  </span>
-                </div>
-
-                <!-- Column 3: Venue -->
-                <div class="flex flex-col items-center px-[1cqw]">
-                  <svg class="w-[6.2cqw] h-[6.2cqw] text-[#3B0C0E] mb-[1.2cqw]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path
-                      d="M16 4C10.8 4 7 7.8 7 13C7 19.8 16 28 16 28C16 28 25 19.8 25 13C25 7.8 21.2 4 16 4Z"
-                      fill="currentColor"
-                    />
-                    <circle cx="16" cy="13" r="3.6" fill="#F2D596" />
-                  </svg>
-                  <span id="poster-venue-line1" class="font-condensed font-bold text-[2.7cqw] tracking-wider text-[#3B0C0E] uppercase leading-tight">
-                    VENUE TBA
-                  </span>
-                  <span id="poster-venue-line2" class="font-label font-semibold text-[2.1cqw] tracking-wider text-[#3E1310] uppercase leading-tight mt-[0.4cqw]">
-                    KERALA
-                  </span>
-                </div>
+              <div class="ticket-card hero-ticket">
+                <svg class="hero-ticket-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M12 6.5V12l3.5 2" />
+                  <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <span id="poster-time-line1" class="hero-ticket-title">7:30 PM</span>
+                <span id="poster-time-line2" class="hero-ticket-note">IST onwards</span>
               </div>
 
-              <!-- Thin horizontal rule beneath info strip -->
-              <div class="w-4/5 mx-auto h-[1.5px] bg-[#3E1310]/80 mt-[3cqw]"></div>
+              <a id="venue-maps-link" class="ticket-card hero-ticket" href="https://maps.app.goo.gl/wwD97snd8bRbxhK36?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Open Ainiveettil House location in Google Maps">
+                <svg class="hero-ticket-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.5 12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="currentColor" fill-opacity="0.12" />
+                  <path d="m2.5 11 8.2-7a2 2 0 0 1 2.6 0l8.2 7M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" />
+                </svg>
+                <span class="hero-ticket-label">Venue</span>
+                <span id="poster-venue-line1" class="hero-ticket-title">Ainiveettil House</span>
+                <span class="hero-ticket-note underline">Location map</span>
+              </a>
+
+              <a id="parking-maps-link" class="ticket-card hero-ticket" href="https://maps.app.goo.gl/PWJXMvCSF1x7HCvE9?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Open parking directions in Google Maps">
+                <svg class="hero-ticket-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 10 1.4-4.2A2 2 0 0 1 8.3 4.5h7.4a2 2 0 0 1 1.9 1.3L19 10" />
+                  <rect x="3" y="10" width="18" height="8" rx="3" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M5 18v2m14-2v2M6.5 13.5h2m7 0h2" />
+                </svg>
+                <span class="hero-ticket-title">Parking</span>
+                <span class="hero-ticket-note underline">Get directions</span>
+              </a>
             </div>
 
           </div>
-        </div>
-
-        <!-- Subtle Scroll Cue Integrated Cleanly at Bottom Edge (Hidden on Print) -->
-        <a
-          href="#countdown-section"
-          class="no-print absolute bottom-[0.6cqw] left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1 text-[#3E1310]/80 hover:text-[#3B0C0E] transition"
-          aria-label="Scroll for Details and RSVP"
-        >
-          <span class="font-label text-[1.9cqw] font-bold tracking-[0.18em] uppercase">
-            Scroll for Details &amp; RSVP
-          </span>
-          <svg class="w-[2.6cqw] h-[2.6cqw] animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </article>
-    </section>
 
     <!-- ========================================================= -->
     <!-- SECTION 2: RELEASE COUNTDOWN (VINTAGE FILM STRIP)         -->
     <!-- ========================================================= -->
-    <section id="countdown-section" class="reveal px-4 py-10">
+    <section id="countdown-section" class="px-[1.5cqw] pt-[3cqw] pb-[8cqw]">
       <div class="w-full mx-auto">
         <div class="text-center mb-5">
           <p class="font-label text-[10px] font-bold tracking-[0.24em] text-maroon uppercase">
@@ -535,531 +516,25 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SECTION 3: SHOW DETAILS, DRESS CODE & VENUE               -->
-    <!-- ========================================================= -->
-    <section id="details-section" class="reveal px-4 py-8">
-      <div class="w-full mx-auto">
-        <div class="text-center mb-6">
-          <p class="font-label text-[10px] font-bold tracking-[0.24em] text-maroon uppercase">
-            OFFICIAL PROGRAMME GUIDE
-          </p>
-          <h2 class="font-poster text-2xl sm:text-3xl tracking-[0.06em] text-maroonDeep uppercase mt-1">
-            SHOW DETAILS &amp; VENUE
-          </h2>
         </div>
-
-        <div class="grid grid-cols-1 gap-5">
-
-  <!-- ========================================================= -->
-  <!-- SECTION 2: RELEASE COUNTDOWN (VINTAGE FILM STRIP)         -->
-  <!-- ========================================================= -->
-  <section id="countdown-section" class="reveal px-4 py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto">
-      <div class="text-center mb-6">
-        <p class="font-label text-[11px] font-bold tracking-[0.25em] text-maroon uppercase">
-          COUNTDOWN TO THE GRAND PREMIERE
-        </p>
-        <h2 class="font-poster text-3xl sm:text-4xl tracking-[0.06em] text-maroonDeep uppercase mt-1">
-          SHOWTIME BEGINS IN
-        </h2>
-      </div>
-
-      <!-- Film Strip Marquee Box -->
-      <div class="film-strip film-strip-top film-strip-bottom rounded-lg py-7 px-4 sm:px-8 shadow-xl border-2 border-maroonDeep">
-        <div class="grid grid-cols-4 gap-2 sm:gap-5 text-center">
-          <div class="bg-parchment/95 rounded-md py-3 sm:py-4 px-1 border border-maroon shadow-inner">
-            <div id="cd-days" class="font-poster text-3xl sm:text-5xl text-maroonDeep leading-none">30</div>
-            <div class="font-label text-[9px] sm:text-[11px] font-bold tracking-[0.18em] text-maroon uppercase mt-1.5">Days</div>
-          </div>
-          <div class="bg-parchment/95 rounded-md py-3 sm:py-4 px-1 border border-maroon shadow-inner">
-            <div id="cd-hours" class="font-poster text-3xl sm:text-5xl text-maroonDeep leading-none">00</div>
-            <div class="font-label text-[9px] sm:text-[11px] font-bold tracking-[0.18em] text-maroon uppercase mt-1.5">Hours</div>
-          </div>
-          <div class="bg-parchment/95 rounded-md py-3 sm:py-4 px-1 border border-maroon shadow-inner">
-            <div id="cd-mins" class="font-poster text-3xl sm:text-5xl text-maroonDeep leading-none">00</div>
-            <div class="font-label text-[9px] sm:text-[11px] font-bold tracking-[0.18em] text-maroon uppercase mt-1.5">Minutes</div>
-          </div>
-          <div class="bg-parchment/95 rounded-md py-3 sm:py-4 px-1 border border-maroon shadow-inner">
-            <div id="cd-secs" class="font-poster text-3xl sm:text-5xl text-maroonDeep leading-none">00</div>
-            <div class="font-label text-[9px] sm:text-[11px] font-bold tracking-[0.18em] text-maroon uppercase mt-1.5">Seconds</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 3: SHOW DETAILS, DRESS CODE & VENUE               -->
-  <!-- ========================================================= -->
-  <section id="details-section" class="reveal px-4 py-10 sm:py-16">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-9">
-        <p class="font-label text-[11px] font-bold tracking-[0.25em] text-maroon uppercase">
-          OFFICIAL PROGRAMME GUIDE
-        </p>
-        <h2 class="font-poster text-3xl sm:text-4xl tracking-[0.06em] text-maroonDeep uppercase mt-1">
-          SHOW DETAILS &amp; VENUE
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Card 1: The Premiere -->
-        <div class="ticket-card rounded-md p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between border-b-2 border-dashed border-maroon/50 pb-3 mb-4">
-              <span class="font-condensed font-bold text-xs tracking-[0.18em] text-maroon uppercase">REEL 01</span>
-              <span class="font-label text-[10px] font-bold tracking-widest uppercase bg-maroonDeep text-parchmentLight px-2 py-0.5 rounded-sm">PREMIERE</span>
-            </div>
-            <h3 class="font-poster text-2xl tracking-[0.04em] text-maroonDeep uppercase">
-              THE PREMIERE
-            </h3>
-            <p class="font-label text-[11px] font-bold tracking-[0.14em] text-maroon uppercase mt-0.5 mb-3">
-              MADHURAMVEPPU EVENING
-            </p>
-            <p class="text-sm leading-relaxed text-maroonDeep/90">
-              Join us in celebrating <strong>Dr. Maria Benny</strong> at her traditional pre-wedding sweet-blessing ceremony—an evening filled with family warmth, soulful music, laughter, and classic Kerala sweets.
-            </p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-maroon/40 text-xs font-semibold text-maroon uppercase tracking-wider">
-            Starring: Dr. Maria Benny &amp; Family
-          </div>
-        </div>
-
-        <!-- Card 2: Costume Department -->
-        <div class="ticket-card rounded-md p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between border-b-2 border-dashed border-maroon/50 pb-3 mb-4">
-              <span class="font-condensed font-bold text-xs tracking-[0.18em] text-maroon uppercase">REEL 02</span>
-              <span class="font-label text-[10px] font-bold tracking-widest uppercase bg-maroonDeep text-parchmentLight px-2 py-0.5 rounded-sm">ATTIRE</span>
-            </div>
-            <h3 class="font-poster text-2xl tracking-[0.04em] text-maroonDeep uppercase">
-              COSTUME DEPT.
-            </h3>
-            <p class="font-label text-[11px] font-bold tracking-[0.14em] text-maroon uppercase mt-0.5 mb-3">
-              DRESS CODE
-            </p>
-            <p class="text-sm leading-relaxed text-maroonDeep/90">
-              Step onto the red carpet in your <strong>Finest Traditional Kerala Attire</strong>—Kasavu Saree, Set Mundu, Mundu &amp; Kurta, or festive ethnic wear in warm gold, ivory, and jewel tones.
-            </p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-maroon/40 text-xs font-semibold text-maroon uppercase tracking-wider">
-            Theme: Classic Kerala Elegance
-          </div>
-        </div>
-
-        <!-- Card 3: The Theatre (Venue) -->
-        <div class="ticket-card rounded-md p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between border-b-2 border-dashed border-maroon/50 pb-3 mb-4">
-              <span class="font-condensed font-bold text-xs tracking-[0.18em] text-maroon uppercase">REEL 03</span>
-              <span class="font-label text-[10px] font-bold tracking-widest uppercase bg-maroonDeep text-parchmentLight px-2 py-0.5 rounded-sm">LOCATION</span>
-            </div>
-            <h3 class="font-poster text-2xl tracking-[0.04em] text-maroonDeep uppercase">
-              THE THEATRE
-            </h3>
-            <p class="font-label text-[11px] font-bold tracking-[0.14em] text-maroon uppercase mt-0.5 mb-3">
-              VENUE &amp; DIRECTIONS
-            </p>
-            <p id="venue-card-name" class="font-condensed font-bold text-lg text-maroonDeep uppercase tracking-wide">
-              VENUE TBA
-            </p>
-            <p id="venue-card-sub" class="text-sm text-maroonDeep/85 mt-0.5">
-              Kerala
-            </p>
-            <p id="venue-card-datetime" class="text-xs font-semibold text-maroon uppercase tracking-wider mt-2">
-              DATE TBA • 6 PM ONWARDS
-            </p>
-          </div>
-
-          <div class="mt-5 pt-3 border-t border-dashed border-maroon/40 flex flex-col gap-2">
-            <a
-              id="venue-maps-link"
-              href="https://maps.google.com/?q=Kerala,India"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full text-center px-3 py-2 rounded bg-maroonDeep text-parchmentLight font-label text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-maroon transition"
-            >
-              Open in Google Maps
-            </a>
-            <button
-              type="button"
-              onclick="downloadICS()"
-              class="w-full px-3 py-2 rounded border border-maroonDeep text-maroonDeep font-label text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-maroonDeep hover:text-parchmentLight transition"
-            >
-              Add to Calendar (.ics)
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- ========================================================= -->
-    <!-- SECTION 4: BOOK YOUR SEATS (RSVP + VINTAGE E-TICKET)      -->
-    <!-- ========================================================= -->
-    <section id="rsvp-section" class="reveal px-4 py-10">
-      <div class="w-full mx-auto">
-        <div class="text-center mb-6">
-          <p class="font-label text-[10px] font-bold tracking-[0.24em] text-maroon uppercase">
-            BOX OFFICE RESERVATIONS
-          </p>
-          <h2 class="font-poster text-2xl sm:text-3xl tracking-[0.06em] text-maroonDeep uppercase mt-1">
-            BOOK YOUR SEATS
-          </h2>
-          <p class="text-xs text-maroon mt-1.5">
-            Confirm your attendance to receive your personalized Madhuramveppu Cinema E-Ticket.
-          </p>
-        </div>
-
-        <!-- Vintage Theater Booking Slip Form -->
-        <form
-          id="rsvp-form"
-          class="ticket-card rounded-md p-5 sm:p-6 space-y-4"
-        >
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5">5 Guests</option>
-              <option value="6">6 Guests</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="guest-diet" class="block font-label text-xs font-bold tracking-[0.14em] text-maroonDeep uppercase mb-1.5">
-              Dietary Note (Optional)
-            </label>
-            <input
-              id="guest-diet"
-              type="text"
-              placeholder="e.g., Vegetarian, No nuts"
-              class="w-full px-4 py-2.5 rounded bg-parchmentLight/90 border-2 border-maroon/60 text-maroonDeep placeholder-maroon/45 focus:outline-none focus:border-maroonDeep text-sm"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label for="guest-wish" class="block font-label text-xs font-bold tracking-[0.14em] text-maroonDeep uppercase mb-1.5">
-            A Sweet Blessing for Dr. Maria Benny
-          </label>
-          <textarea
-            id="guest-wish"
-            rows="3"
-            placeholder="Write a warm wish for Maria's new chapter..."
-            class="w-full px-4 py-2.5 rounded bg-parchmentLight/90 border-2 border-maroon/60 text-maroonDeep placeholder-maroon/45 focus:outline-none focus:border-maroonDeep text-sm"
-          ></textarea>
-        </div>
-
-        <button
-          type="submit"
-          class="w-full py-3.5 rounded bg-maroonDeep text-parchmentLight font-poster text-lg tracking-[0.12em] uppercase shadow-lg hover:bg-maroon transition active:scale-[0.99]"
-        >
-          Confirm RSVP &amp; Print Entry Pass
-        </button>
-      </form>
-
-      <!-- Personalized Vintage Cinema Entry Pass / E-Ticket (Revealed on Submit) -->
-      <div id="eticket-container" class="hidden mt-8">
-        <div class="ticket-pop relative bg-maroonDeep text-parchmentLight rounded-lg p-5 sm:p-7 border-2 border-parchment shadow-2xl overflow-hidden">
-          <!-- Subtle Decorative Corner Marks -->
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-parchment/40 pb-3">
-            <span class="font-label text-[10px] font-bold tracking-[0.22em] uppercase text-parchment">
-              ★ OFFICIAL CINEMA ENTRY PASS ★
-            </span>
-            <span id="ticket-admit-badge" class="font-poster text-sm tracking-[0.14em] bg-parchment text-maroonDeep px-3 py-0.5 rounded-sm uppercase">
-              ADMIT 2
-            </span>
-          </div>
-
-          <div class="py-5 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p class="font-label text-[10px] tracking-[0.2em] uppercase text-parchment/80">
-                MADHURAMVEPPU PREMIERE • DR. MARIA BENNY
-              </p>
-              <h3 id="ticket-guest-name" class="font-poster text-2xl sm:text-3xl tracking-[0.06em] uppercase text-parchmentLight mt-1">
-                GUEST: ANJALI
-              </h3>
-              <p id="ticket-status-text" class="text-xs text-parchment/90 mt-1">
-                First Day, First Show — Seat Reserved!
-              </p>
-              <p id="ticket-venue-line" class="font-condensed text-xs tracking-[0.14em] uppercase text-parchment/80 mt-2">
-                DATE TBA • 6 PM ONWARDS • VENUE TBA
-              </p>
-            </div>
-
-            <!-- Retro Barcode SVG -->
-            <div class="flex flex-col items-center shrink-0 bg-parchmentLight px-3 py-2 rounded text-maroonDeep">
-              <svg class="w-28 h-12" viewBox="0 0 120 48" fill="currentColor" aria-hidden="true">
-                <rect x="2" y="2" width="3" height="36" />
-                <rect x="8" y="2" width="1.5" height="36" />
-                <rect x="12" y="2" width="4" height="36" />
-                <rect x="19" y="2" width="2" height="36" />
-                <rect x="24" y="2" width="1.5" height="36" />
-                <rect x="28" y="2" width="5" height="36" />
-                <rect x="36" y="2" width="2" height="36" />
-                <rect x="41" y="2" width="3.5" height="36" />
-                <rect x="47" y="2" width="1.5" height="36" />
-                <rect x="52" y="2" width="4" height="36" />
-                <rect x="59" y="2" width="2" height="36" />
-                <rect x="64" y="2" width="5" height="36" />
-                <rect x="72" y="2" width="1.5" height="36" />
-                <rect x="76" y="2" width="3" height="36" />
-                <rect x="82" y="2" width="2" height="36" />
-                <rect x="87" y="2" width="4.5" height="36" />
-                <rect x="95" y="2" width="1.5" height="36" />
-                <rect x="99" y="2" width="3.5" height="36" />
-                <rect x="106" y="2" width="2" height="36" />
-                <rect x="111" y="2" width="4" height="36" />
-                <text x="60" y="46" text-anchor="middle" font-size="7" font-family="monospace" font-weight="bold">MB-PREMIERE-001</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-dashed border-parchment/40 flex items-center justify-between text-[11px] text-parchment/80">
-            <span>മരിയക്ക് മധുരം കൊടുക്കട്ടെ?</span>
-            <button
-              type="button"
-              onclick="resetRsvp()"
-              class="underline hover:text-white font-semibold"
-            >
-              Book Another Seat
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Wall of Sweet Wishes -->
-      <div class="mt-12">
-        <div class="flex items-center justify-center gap-3 mb-5">
-          <div class="h-[1.5px] w-12 bg-maroon/60"></div>
-          <h3 class="font-poster text-xl sm:text-2xl tracking-[0.08em] text-maroonDeep uppercase">
-            WALL OF SWEET WISHES
-          </h3>
-          <div class="h-[1.5px] w-12 bg-maroon/60"></div>
-        </div>
-        <div id="wishes-wall" class="grid grid-cols-1 gap-3.5">
-          <!-- Pre-populated Sample Wishes -->
-          <div class="bg-parchmentLight/70 border border-maroon/50 rounded-md p-4 shadow-sm">
-            <p class="text-sm text-maroonDeep italic leading-relaxed">
-              "Wishing our dearest Dr. Maria a lifetime as sweet as this Madhuramveppu! Can't wait to celebrate in our Kasavu best!"
-            </p>
-            <p class="mt-2.5 font-condensed font-bold text-xs tracking-[0.14em] text-maroon uppercase">
-              — Meera &amp; Arjun
-            </p>
-          </div>
-
-          <div class="bg-parchmentLight/70 border border-maroon/50 rounded-md p-4 shadow-sm">
-            <p class="text-sm text-maroonDeep italic leading-relaxed">
-              "Blockbuster wedding season begins! Sending all our love, prayers, and payasam-level sweetness to Maria!"
-            </p>
-            <p class="mt-2.5 font-condensed font-bold text-xs tracking-[0.14em] text-maroon uppercase">
-              — Benny Uncle's Crew
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- Footer -->
-    <footer id="footer-section" class="no-print py-8 px-4 text-center border-t border-maroon/25">
-      <p class="font-malayalam font-bold text-lg text-maroonDeep">
-        മരിയക്ക് മധുരം കൊടുക്കട്ടെ?
-      </p>
-      <p class="font-label text-[10.5px] font-semibold tracking-[0.16em] text-maroon uppercase mt-1">
-        DR. MARIA BENNY • MADHURAMVEPPU CELEBRATION
-      </p>
-    </footer>
+      </article>
+    </section>
   </main>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 5: FLOATING 'CUSTOMIZE DETAILS' DRAWER (HOST)     -->
-  <!-- ========================================================= -->
-  <button
-    id="customize-fab"
-    type="button"
-    onclick="openDrawer()"
-    class="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-maroonDeep text-parchmentLight shadow-2xl border-2 border-parchment hover:bg-maroon transition active:scale-95"
-    aria-label="Edit Invite Details"
-  >
-    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    <span class="font-label text-xs font-bold tracking-[0.1em] uppercase">Edit Invite Details</span>
-  </button>
-
-  <!-- Drawer Backdrop -->
-  <div
-    id="drawer-backdrop"
-    onclick="closeDrawer()"
-    class="no-print fixed inset-0 bg-maroonDeep/50 backdrop-blur-[2px] z-50 hidden transition-opacity"
-  ></div>
-
-  <!-- Slide-Over Customization Drawer -->
-  <aside
-    id="customize-drawer"
-    class="no-print fixed top-0 right-0 h-full w-full max-w-md bg-[#F2DCAD] border-l-2 border-maroonDeep shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
-    aria-label="Customize Invitation Details"
-  >
-    <div class="p-5 border-b border-maroon/30 flex items-center justify-between bg-maroonDeep text-parchmentLight">
-      <div>
-        <h3 class="font-poster text-xl tracking-[0.08em] uppercase">EDIT INVITE DETAILS</h3>
-        <p class="text-[11px] text-parchment/80">Live-updates poster, countdown, venue &amp; calendar</p>
-      </div>
-      <button
-        type="button"
-        onclick="closeDrawer()"
-        class="p-2 rounded hover:bg-maroon transition"
-        aria-label="Close drawer"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
-        </svg>
-      </button>
-    </div>
-
-    <div class="p-5 overflow-y-auto flex-1 space-y-4">
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label for="edit-date-1" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Date Line 1
-          </label>
-          <input id="edit-date-1" type="text" value="DATE TBA" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-        <div>
-          <label for="edit-date-2" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Date Line 2
-          </label>
-          <input id="edit-date-2" type="text" value="COMING SOON" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label for="edit-time-1" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Time Line 1
-          </label>
-          <input id="edit-time-1" type="text" value="6 PM" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-        <div>
-          <label for="edit-time-2" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Time Line 2
-          </label>
-          <input id="edit-time-2" type="text" value="ONWARDS" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label for="edit-venue-1" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Venue Name
-          </label>
-          <input id="edit-venue-1" type="text" value="VENUE TBA" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-        <div>
-          <label for="edit-venue-2" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-            Venue Subtitle / City
-          </label>
-          <input id="edit-venue-2" type="text" value="KERALA" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-        </div>
-      </div>
-
-      <div>
-        <label for="edit-maps-url" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-          Google Maps Link
-        </label>
-        <input id="edit-maps-url" type="url" value="https://maps.google.com/?q=Kerala,India" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm" />
-      </div>
-
-      <div>
-        <label for="edit-countdown" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-          Countdown &amp; Calendar Target Date/Time
-        </label>
-        <input id="edit-countdown" type="datetime-local" class="w-full px-3 py-2 rounded bg-parchmentLight border border-maroon/60 text-maroonDeep text-sm font-semibold" />
-      </div>
-
-      <!-- Custom Title Artwork Upload -->
-      <div>
-        <label for="edit-title-upload" class="block font-label text-[10.5px] font-bold tracking-wider text-maroonDeep uppercase mb-1">
-          Replace Title Artwork Image
-        </label>
-        <input
-          id="edit-title-upload"
-          type="file"
-          accept="image/*"
-          class="w-full text-xs text-maroonDeep file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-maroonDeep file:text-parchmentLight hover:file:bg-maroon cursor-pointer"
-        />
-      </div>
-
-      <div class="pt-2 space-y-2.5">
-        <button
-          type="button"
-          onclick="applyCustomization(true)"
-          class="w-full py-2.5 rounded bg-maroonDeep text-parchmentLight font-label text-xs font-bold tracking-[0.14em] uppercase hover:bg-maroon transition"
-        >
-          Save &amp; Update Poster
-        </button>
-
-        <button
-          type="button"
-          onclick="printPoster()"
-          class="w-full py-2.5 rounded border-2 border-maroonDeep text-maroonDeep bg-parchmentLight font-label text-xs font-bold tracking-[0.14em] uppercase hover:bg-maroonDeep hover:text-parchmentLight transition flex items-center justify-center gap-2"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
-          Print / Save Poster Card
-        </button>
-      </div>
-    </div>
-  </aside>
 
   <!-- ========================================================= -->
   <!-- INTERACTIVE JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script>
-    // Default event state (30 days from today at 6:00 PM)
-    const defaultTarget = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-    defaultTarget.setHours(18, 0, 0, 0);
-
     const inviteState = {
-      dateLine1: 'DATE TBA',
-      dateLine2: 'COMING SOON',
-      timeLine1: '6 PM',
-      timeLine2: 'ONWARDS',
-      venueLine1: 'VENUE TBA',
+      dateLine1: 'JAN 9, 2027',
+      dateLine2: 'SATURDAY',
+      timeLine1: '7:30 PM',
+      timeLine2: 'IST ONWARDS',
+      venueLine1: 'Ainiveettil House',
       venueLine2: 'KERALA',
-      mapsUrl: 'https://maps.google.com/?q=Kerala,India',
-      targetDate: defaultTarget,
+      mapsUrl: 'https://maps.app.goo.gl/wwD97snd8bRbxhK36?g_st=ac',
+      targetDate: new Date('2027-01-09T19:30:00+05:30'),
     };
-
-    // Format Date object for datetime-local input
-    function toLocalInputValue(date) {
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-    }
-
-    // Initialize datetime-local input
-    document.getElementById('edit-countdown').value = toLocalInputValue(inviteState.targetDate);
-
-    // Toast Helper
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toast-box');
-      const label = document.getElementById('toast-message');
-      label.textContent = msg;
-      box.classList.remove('opacity-0', 'translate-y-[-10px]');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0', 'translate-y-[-10px]');
-        box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
 
     // Live Countdown Timer
     function updateCountdown() {
@@ -1087,193 +562,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Drawer Controls
-    function openDrawer() {
-      document.getElementById('drawer-backdrop').classList.remove('hidden');
-      document.getElementById('customize-drawer').classList.remove('translate-x-full');
-    }
-    function closeDrawer() {
-      document.getElementById('drawer-backdrop').classList.add('hidden');
-      document.getElementById('customize-drawer').classList.add('translate-x-full');
-    }
-
-    // Live-Update Poster, Venue Card, Countdown & Ticket Preview
-    function applyCustomization(shouldClose = false) {
-      inviteState.dateLine1 = document.getElementById('edit-date-1').value.trim() || 'DATE TBA';
-      inviteState.dateLine2 = document.getElementById('edit-date-2').value.trim() || 'COMING SOON';
-      inviteState.timeLine1 = document.getElementById('edit-time-1').value.trim() || '6 PM';
-      inviteState.timeLine2 = document.getElementById('edit-time-2').value.trim() || 'ONWARDS';
-      inviteState.venueLine1 = document.getElementById('edit-venue-1').value.trim() || 'VENUE TBA';
-      inviteState.venueLine2 = document.getElementById('edit-venue-2').value.trim() || 'KERALA';
-      inviteState.mapsUrl = document.getElementById('edit-maps-url').value.trim() || 'https://maps.google.com/?q=Kerala,India';
-
-      const dtVal = document.getElementById('edit-countdown').value;
-      if (dtVal) {
-        const parsed = new Date(dtVal);
-        if (!isNaN(parsed.getTime())) {
-          inviteState.targetDate = parsed;
-        }
-      }
-
-      // Update Hero Poster
-      document.getElementById('poster-date-line1').textContent = inviteState.dateLine1;
-      document.getElementById('poster-date-line2').textContent = inviteState.dateLine2;
-      document.getElementById('poster-time-line1').textContent = inviteState.timeLine1;
-      document.getElementById('poster-time-line2').textContent = inviteState.timeLine2;
-      document.getElementById('poster-venue-line1').textContent = inviteState.venueLine1;
-      document.getElementById('poster-venue-line2').textContent = inviteState.venueLine2;
-
-      // Update Venue Card
-      document.getElementById('venue-card-name').textContent = inviteState.venueLine1;
-      document.getElementById('venue-card-sub').textContent = inviteState.venueLine2;
-      document.getElementById('venue-card-datetime').textContent =
-        `${inviteState.dateLine1} ${inviteState.dateLine2} • ${inviteState.timeLine1} ${inviteState.timeLine2}`;
-      document.getElementById('venue-maps-link').href = inviteState.mapsUrl;
-
-      // Update E-Ticket Venue Line
-      document.getElementById('ticket-venue-line').textContent =
-        `${inviteState.dateLine1} • ${inviteState.timeLine1} ${inviteState.timeLine2} • ${inviteState.venueLine1}`;
-
-      updateCountdown();
-
-      if (shouldClose) {
-        closeDrawer();
-        showToast('Invitation details updated!');
-      }
-    }
-
-    // Bind real-time input listeners inside the drawer
-    ['edit-date-1', 'edit-date-2', 'edit-time-1', 'edit-time-2', 'edit-venue-1', 'edit-venue-2', 'edit-maps-url', 'edit-countdown']
-      .forEach((id) => {
-        document.getElementById(id).addEventListener('input', () => applyCustomization(false));
-      });
-
-    // Handle Custom Title Artwork Upload (Data URL)
-    const titleArtwork = document.getElementById('poster-title-img');
-    document.getElementById('edit-title-upload').addEventListener('change', function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        if (ev.target && ev.target.result) {
-          titleArtwork.src = ev.target.result;
-          showToast('Title artwork updated!');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Print / Save Poster Card
-    function printPoster() {
-      closeDrawer();
-      setTimeout(() => window.print(), 250);
-    }
-
-    // Generate & Download Real .ics Calendar Invite
-    function downloadICS() {
-      try {
-        const start = inviteState.targetDate;
-        const end = new Date(start.getTime() + 3 * 60 * 60 * 1000); // 3 hours duration
-
-        const formatICSDate = (d) =>
-          d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-
-        const locationStr = `${inviteState.venueLine1}, ${inviteState.venueLine2}`;
-        const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Dr Maria Benny//Madhuramveppu Invite//EN',
-          'BEGIN:VEVENT',
-          `DTSTART:${formatICSDate(start)}`,
-          `DTEND:${formatICSDate(end)}`,
-          'SUMMARY:Dr. Maria Benny — Madhuramveppu (മരിയക്ക് മധുരം കൊടുക്കട്ടെ?)',
-          `DESCRIPTION:Join us for Dr. Maria Benny's Madhuramveppu in your finest traditional Kerala attire! Maps: ${inviteState.mapsUrl}`,
-          `LOCATION:${locationStr}`,
-          'END:VEVENT',
-          'END:VCALENDAR',
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Dr-Maria-Benny-Madhuramveppu.ics';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast('Calendar invite (.ics) downloaded!');
-      } catch (err) {
-        showToast('Could not generate calendar file.');
-      }
-    }
-
-    // RSVP Form Handling & Vintage Cinema E-Ticket Generator
-    document.getElementById('rsvp-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = document.getElementById('guest-name').value.trim();
-      const attendance = document.querySelector('input[name="attendance"]:checked').value;
-      const guests = document.getElementById('guest-count').value;
-      const wish = document.getElementById('guest-wish').value.trim();
-
-      if (!name) return;
-
-      // Populate Vintage Cinema E-Ticket
-      document.getElementById('ticket-guest-name').textContent = `GUEST: ${name.toUpperCase()}`;
-      document.getElementById('ticket-admit-badge').textContent =
-        attendance === 'attending' ? `ADMIT ${guests}` : 'BLESSINGS PASS';
-      document.getElementById('ticket-status-text').textContent =
-        attendance === 'attending'
-          ? 'First Day, First Show — Your seats are reserved!'
-          : 'Thank you for sending your warm blessings from afar!';
-      document.getElementById('ticket-venue-line').textContent =
-        `${inviteState.dateLine1} • ${inviteState.timeLine1} ${inviteState.timeLine2} • ${inviteState.venueLine1}`;
-
-      // Show E-Ticket
-      const ticketBox = document.getElementById('eticket-container');
-      ticketBox.classList.remove('hidden');
-      ticketBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      // Append Wish to Wall of Sweet Wishes if provided
-      if (wish) {
-        const wall = document.getElementById('wishes-wall');
-        const card = document.createElement('div');
-        card.className = 'bg-parchmentLight/85 border-2 border-maroon rounded-md p-4 shadow-sm ticket-pop';
-
-        const pWish = document.createElement('p');
-        pWish.className = 'text-sm text-maroonDeep italic leading-relaxed';
-        pWish.textContent = `"${wish}"`;
-
-        const pAuthor = document.createElement('p');
-        pAuthor.className = 'mt-2.5 font-condensed font-bold text-xs tracking-[0.14em] text-maroon uppercase';
-        pAuthor.textContent = `— ${name}`;
-
-        card.appendChild(pWish);
-        card.appendChild(pAuthor);
-        wall.prepend(card);
-      }
-
-      showToast('RSVP Confirmed! Your Entry Pass is ready.');
-    });
-
-    function resetRsvp() {
-      document.getElementById('rsvp-form').reset();
-      document.getElementById('eticket-container').classList.add('hidden');
-      document.getElementById('guest-name').focus();
-    }
-
-    // Smooth Scroll Reveal Observer
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
